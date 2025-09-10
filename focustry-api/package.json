@@ -1,0 +1,36 @@
+{
+  "name": "medkit-api",
+  "version": "1.0.0",
+  "description": "Medkit app api",
+  "main": "main.js",
+  "scripts": {
+    "watch": "onchange \"**/*.ts\" -- npm run dev",
+    "build": "set NODE_ENV=development && npx prettier --write . && npx tsc && node bin/main.js",
+    "prod": "set NODE_ENV=production && node bin/main.js",
+    "scheduler": "node bin/tasks/scheduler.js",
+    "migrate": "node bin/database/kysely_mariadb/migrator.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dayjs": "^1.11.13",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "kysely": "^0.28.2",
+    "mysql2": "^3.14.1",
+    "node-cron": "^4.1.0",
+    "onchange": "^7.1.0",
+    "zod": "^3.25.23"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/cors": "^2.8.18",
+    "@types/express": "^5.0.1",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3"
+  }
+}
